@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل أرقام مجمع فلسطين الطبي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6e8a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أرقام المجمع">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mute:#5d6e7e;--line:#dde5ec;--accent:#0b6e8a;--accent-ink:#fff;--soft:#e2f1f5;--mark:#ffe58a;}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1820;--card:#17232e;--ink:#e8eef3;--mute:#93a4b3;--line:#27394a;--accent:#4cc3de;--accent-ink:#06222b;--soft:#1b3340;--mark:#6b5a10;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;line-height:1.5}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:14px 14px 8px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:1.15rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h1 small{font-weight:400;color:var(--mute);font-size:.8rem;margin-inline-start:auto}
+#ref{border:0;background:var(--soft);color:var(--accent);width:32px;height:32px;border-radius:50%;font-size:1.05rem;cursor:pointer}
+#ref.spin{animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(-360deg)}}
+.sbox{position:relative}
+#q{width:100%;font:inherit;font-size:1rem;padding:12px 14px;padding-inline-end:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);outline:none}
+#q:focus{border-color:var(--accent)}
+#clr{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);border:0;background:var(--soft);color:var(--ink);width:30px;height:30px;border-radius:50%;font-size:1rem;cursor:pointer;display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:inherit;font-size:.88rem;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip b{font-weight:600;color:var(--mute);margin-inline-start:4px;font-size:.78rem}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip.on b{color:inherit;opacity:.85}
+.lbl{font-size:.75rem;color:var(--mute);margin-top:6px}
+main{padding:10px 14px 40px}
+#count{font-size:.85rem;color:var(--mute);margin:4px 2px 10px}
+.grp{margin-bottom:18px}
+.grp h2{font-size:.95rem;margin:0 2px 8px;color:var(--accent);display:flex;align-items:center;gap:8px}
+.grp h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dep{font-size:.98rem;font-weight:600;flex:1 1 150px;min-width:0}
+.nums{display:flex;gap:6px;flex-wrap:wrap}
+.num{font:inherit;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-size:1.02rem;font-weight:700;letter-spacing:.02em;min-width:52px;padding:7px 12px;border-radius:9px;border:0;background:var(--soft);color:var(--accent);cursor:pointer}
+.num:active{transform:scale(.96)}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.show{opacity:1}
+.hint{font-size:.75rem;color:var(--mute);text-align:center;margin-top:6px}
+#inst{display:none;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+#inst.show{display:flex}
+#inst span{flex:1;font-size:.9rem;font-weight:600}
+#inst .go{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:9px;padding:8px 14px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+#inst .x{border:0;background:transparent;color:var(--mute);font-size:1.1rem;cursor:pointer;padding:4px 6px}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);max-width:min(92vw,380px);padding:20px;font-family:inherit}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h3{margin:0 0 10px;font-size:1.05rem}
+dialog ol{padding-inline-start:20px;margin:0 0 16px;line-height:1.9}
+dialog button{font:inherit;width:100%;border:0;border-radius:10px;padding:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>📞 أرقام مجمع فلسطين الطبي <small id="tot"></small><button id="ref" title="تحديث" aria-label="تحديث">⟳</button></h1>
+<div class="sbox"><input id="q" type="search" placeholder="ابحث عن قسم أو رقم…" autocomplete="off" enterkeyhint="search"><button id="clr" aria-label="مسح">✕</button></div>
+<div class="lbl">المبنى</div>
+<div class="chips" id="bchips"></div>
+<div class="lbl">النوع</div>
+<div class="chips" id="cchips"></div>
+</div></header>
+<main><div class="wrap">
+<div id="inst"><span>📲 ثبّت الدليل على جهازك ليعمل كتطبيق</span><button class="go" id="instGo">تثبيت</button><button class="x" id="instX" aria-label="إخفاء">✕</button></div>
+<div id="count"></div>
+<div id="list"></div>
+<div class="hint">اضغط على أي رقم لنسخه</div>
+<div class="hint" id="stat"></div>
+</div></main>
+<dialog id="iosDlg"><h3>التثبيت على الآيفون / الآيباد</h3><ol><li>افتح الصفحة في متصفح <b>Safari</b>.</li><li>اضغط زر <b>المشاركة</b> (المربع والسهم للأعلى).</li><li>اختر <b>إضافة إلى الشاشة الرئيسية</b>.</li><li>اضغط <b>إضافة</b>.</li></ol><button id="iosOk">حسناً</button></dialog>
+<div id="toast"></div>
+<script>
+/* ===== الإعدادات ===== */
+// ضع هنا رابط ملف CSV المنشور من Google Sheets (File > Share > Publish to web > CSV)
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR3tB0PSOUM7f-EEqbsoRREopdVMB8iq0hiICMwbPISzdIDqLe_8qpJBcNRJOkWPN3PRPkFJiZizOGD/pub?gid=0&single=true&output=csv";
+// المدة (بالدقائق) التي تُستخدم فيها النسخة المحفوظة قبل التحقق من الجدول تلقائياً
+const CACHE_MINUTES = 360;
+/* ==================== */
+const CACHE_KEY="pmc_directory_cache_v1";
+const FALLBACK=[["أبناء رام الله", "السنترال", "222/768/0", "إدارة"], ["أبناء رام الله", "العمليات", "202/201/205/262", "عمليات"], ["أبناء رام الله", "الجراحة العامة", "469", "جراحة"], ["أبناء رام الله", "النسائية", "254", "ولادة"], ["أبناء رام الله", "الولادة", "298", "ولادة"], ["أبناء رام الله", "الباطني", "274", ""], ["أبناء رام الله", "العناية المكثفة القديمة", "274", "عناية"], ["أبناء رام الله", "العناية المكثفة الجديدة", "271", "عناية"], ["أبناء رام الله", "القلب", "283", "قلب"], ["أبناء رام الله", "العناية القلبية المكثفة", "281", "عناية،قلب"], ["أبناء رام الله", "المختبر المركزي", "755/223", "مختبر"], ["أبناء رام الله", "مديرة المختبر", "198", "مختبر،إدارة"], ["أبناء رام الله", "القسطرة", "215/190", "قسطرة"], ["أبناء رام الله", "الأشعة", "267/415", "أشعة"], ["أبناء رام الله", "شؤون الموظفين", "235", "إدارة"], ["أبناء رام الله", "المحاسبة", "244", "إدارة"], ["أبناء رام الله", "المدير المالي", "240", "إدارة"], ["أبناء رام الله", "العلاج الطبيعي", "246", ""], ["أبناء رام الله", "المستودع", "239", "خدمات"], ["أبناء رام الله", "العيادات الخارجية", "268", "عيادات"], ["أبناء رام الله", "المناظير", "479", "عمليات"], ["أبناء رام الله", "غسيل الكلى-الطابق الأول", "744", ""], ["أبناء رام الله", "غسيل الكلى-الطابق الثاني", "155", ""], ["أبناء رام الله", "مختبر الأنسجة (الباثولوجي)", "757/760", "مختبر"], ["الشيخ زايد", "الطوارئ", "440/438", "طوارئ"], ["الشيخ زايد", "الصيدلية", "377/460/429", "صيدلية"], ["الشيخ زايد", "الرنين المغناطيسي", "411", "أشعة"], ["الشيخ زايد", "الأشعة", "383", "أشعة"], ["الشيخ زايد", "الفحص الأولي", "263", ""], ["الشيخ زايد", "العظام", "427", ""], ["الشيخ زايد", "الأورام", "403/408", ""], ["الشيخ زايد", "مكتب الإشراف", "409", "إدارة"], ["الشيخ زايد", "الشرطة", "352", "خدمات"], ["بنك الدم", "بنك الدم الداخلي", "247", "بنك الدم"], ["بنك الدم", "بنك الدم الخارجي", "0562401366", "بنك الدم"], ["بنك الدم", "الثلاسيميا", "536/537", "بنك الدم"], ["البحريني", "قلب الأطفال", "360/361", "أطفال،قلب"], ["البحريني", "الأطفال", "488", "أطفال"], ["البحريني", "عناية الأطفال", "705/704", "عناية،أطفال"], ["البحريني", "حضانة A", "663", "أطفال"], ["البحريني", "حضانة B", "665", "أطفال"], ["البحريني", "التسجيل", "690/696", "إدارة"], ["البحريني", "الأشعة", "692", "أشعة"], ["البحريني", "عمليات البحريني", "269", "عمليات"], ["البحريني", "طوارئ الأطفال", "681", "طوارئ،أطفال"], ["البحريني", "التقارير الطبية", "359", "إدارة"], ["الميداني", "الميداني", "684", ""], ["الكويتي", "جراحة الكويتي", "642", "جراحة"], ["الكويتي", "الصيدلية", "611", "صيدلية"], ["الكويتي", "العناية المكثفة", "654", "عناية"], ["الكويتي", "التحويلات", "579/199", "إدارة"], ["الكويتي", "عيادات الكويتي", "606/608", "عيادات"], ["الكويتي", "عمليات الكويتي", "570", "عمليات"], ["الكويتي", "جراحة القلب", "649", "قلب،جراحة"], ["الكويتي", "القسطرة", "632", "قسطرة"], ["الكويتي", "التعقيم", "530", "خدمات"], ["الكويتي", "المدير الإداري", "220", "إدارة"], ["الكويتي", "مديرة التمريض", "140", "إدارة"], ["الكويتي", "المدير الطبي", "130", "إدارة"], ["الكويتي", "المشرف الإداري", "636", "إدارة"], ["الكويتي", "المغسلة", "536", "خدمات"], ["الكويتي", "المطبخ", "561", "خدمات"], ["الكويتي", "مكتب موظفي الإدارة", "150", "إدارة"]];
+const AR_DIG="٠١٢٣٤٥٦٧٨٩";
+function normMap(s){
+  let out="",idx=[];
+  for(let i=0;i<s.length;i++){
+    let c=s[i];
+    if(/[\u064B-\u065F\u0670\u0640]/.test(c))continue;
+    if("أإآٱ".includes(c))c="ا";
+    else if(c==="ة")c="ه";
+    else if(c==="ى"||c==="ئ")c="ي";
+    else if(c==="ؤ")c="و";
+    else if(c==="ء")continue;
+    const d=AR_DIG.indexOf(c); if(d>=0)c=String(d);
+    out+=c.toLowerCase(); idx.push(i);
+  }
+  return {out,idx};
+}
+const norm=s=>normMap(s).out;
+const $=id=>document.getElementById(id);
+const st={q:"",b:"",c:""};
+let ROWS=[];
+
+function parseCSV(text){
+  const rows=[];let row=[],f="",q=false;
+  text=text.replace(/^\uFEFF/,"");
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"')q=true;
+    else if(c===","){row.push(f);f="";}
+    else if(c==="\n"||c==="\r"){ if(c==="\r"&&text[i+1]==="\n")i++; row.push(f);f="";rows.push(row);row=[]; }
+    else f+=c;
+  }
+  if(f!==""||row.length){row.push(f);rows.push(row);}
+  return rows.filter(r=>r.some(x=>x.trim()!==""));
+}
+function fromTable(tbl){ // tbl: array of arrays, first row = headers
+  const h=tbl[0].map(x=>norm(x.trim()));
+  const col=n=>h.indexOf(norm(n));
+  let ib=col("المبنى"),id=col("القسم"),inum=col("الرقم"),it=col("النوع");
+  if(id<0||inum<0)return [];
+  return tbl.slice(1).map(r=>({
+    b:(r[ib]||"").trim(),d:(r[id]||"").trim(),n:(r[inum]||"").trim(),
+    t:(it>=0?(r[it]||""):"").split(/[،,؛;\/]/).map(x=>x.trim()).filter(Boolean)
+  })).filter(r=>r.d&&r.n);
+}
+function setRows(list){
+  ROWS=list.map(r=>({...r,nb:norm(r.b),nd:norm(r.d),nn:r.n.replace(/\D+/g,"")+" "+r.n,nt:r.t.map(norm)}));
+  if(st.b&&!ROWS.some(r=>r.b===st.b))st.b="";
+  if(st.c&&!ROWS.some(r=>r.nt.includes(norm(st.c))))st.c="";
+  $("tot").textContent=ROWS.length+" قسم";
+  render();
+}
+function esc(s){return s.replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));}
+function hl(text,toks){
+  if(!toks.length)return esc(text);
+  const {out,idx}=normMap(text),mark=new Array(text.length).fill(false);
+  for(const t of toks){let p=0;while((p=out.indexOf(t,p))>=0){const a=idx[p],z=idx[p+t.length-1];for(let i=a;i<=z;i++)mark[i]=true;p+=t.length;}}
+  let res="",on=false;
+  for(let i=0;i<text.length;i++){
+    if(mark[i]&&!on){res+="<mark>";on=true}
+    if(!mark[i]&&on){res+="</mark>";on=false}
+    res+=esc(text[i]);
+  }
+  return on?res+"</mark>":res;
+}
+function filtered(skipB,skipC){
+  const toks=norm(st.q).split(/\s+/).filter(Boolean), c=norm(st.c);
+  return ROWS.filter(r=>
+    (skipB||!st.b||r.b===st.b)&&(skipC||!c||r.nt.includes(c))&&
+    toks.every(t=>r.nd.includes(t)||r.nb.includes(t)||r.nn.includes(t)||r.nt.some(x=>x.includes(t))));
+}
+function chips(){
+  const bs=[...new Set(ROWS.map(r=>r.b).filter(Boolean))], base=filtered(true,false);
+  let h=`<button class="chip ${st.b?"":"on"}" data-b="">الكل<b>${base.length}</b></button>`;
+  for(const b of bs)h+=`<button class="chip ${st.b===b?"on":""}" data-b="${esc(b)}">${esc(b)}<b>${base.filter(r=>r.b===b).length}</b></button>`;
+  $("bchips").innerHTML=h;
+  const cb=filtered(false,true), cnt={};
+  ROWS.forEach(r=>r.t.forEach(t=>{cnt[t]=1}));
+  const types=Object.keys(cnt).map(t=>[t,cb.filter(r=>r.nt.includes(norm(t))).length]).sort((a,b)=>b[1]-a[1]);
+  $("cchips").parentElement.querySelectorAll(".lbl")[1].style.display=types.length?"":"none";
+  h=`<button class="chip ${st.c?"":"on"}" data-c="">الكل</button>`;
+  types.forEach(([t,n])=>h+=`<button class="chip ${st.c===t?"on":""}" data-c="${esc(t)}">${esc(t)}<b>${n}</b></button>`);
+  $("cchips").innerHTML=types.length?h:"";
+}
+function render(){
+  chips();
+  const toks=norm(st.q).split(/\s+/).filter(Boolean), rs=filtered();
+  $("count").textContent=rs.length?`${rs.length} نتيجة`:"";
+  $("clr").style.display=st.q?"block":"none";
+  if(!rs.length){$("list").innerHTML='<div class="empty">لا توجد نتائج مطابقة.<br>جرّب كلمة أخرى أو غيّر الفلتر.</div>';return;}
+  const g={};rs.forEach(r=>(g[r.b]=g[r.b]||[]).push(r));
+  $("list").innerHTML=Object.keys(g).map(b=>`<section class="grp"><h2>${hl(b,toks)}</h2>`+g[b].map(r=>
+    `<div class="card"><div class="dep">${hl(r.d,toks)}</div><div class="nums">`+
+    r.n.split("/").map(x=>`<button class="num" data-n="${esc(x.trim())}">${hl(x.trim(),toks)}</button>`).join("")+
+    `</div></div>`).join("")+`</section>`).join("");
+}
+/* ===== التخزين المؤقت والتحديث ===== */
+function readCache(){try{return JSON.parse(localStorage.getItem(CACHE_KEY)||"null");}catch(_){return null;}}
+function writeCache(o){try{localStorage.setItem(CACHE_KEY,JSON.stringify(o));}catch(_){}}
+function showStat(ts,note){
+  const t=ts?new Date(ts).toLocaleString("ar",{dateStyle:"medium",timeStyle:"short"}):"";
+  $("stat").textContent=(SHEET_CSV_URL?(t?"آخر تحديث: "+t:"نسخة مدمجة"):"نسخة مدمجة (لم يُربط الجدول بعد)")+(note?" · "+note:"");
+}
+async function refresh(force){
+  if(!SHEET_CSV_URL)return;
+  const cache=readCache();
+  $("ref").classList.add("spin");
+  try{
+    const u=SHEET_CSV_URL+(SHEET_CSV_URL.includes("?")?"&":"?")+"_="+Date.now();
+    const res=await fetch(u,{cache:"no-store"});
+    if(!res.ok)throw new Error(res.status);
+    const csv=await res.text();
+    const list=fromTable(parseCSV(csv));
+    if(!list.length)throw new Error("empty");
+    const now=Date.now();
+    writeCache({ts:now,csv});
+    if(!cache||cache.csv!==csv)setRows(list);
+    showStat(now);
+    if(force)toast(cache&&cache.csv===csv?"الأرقام محدّثة":"تم تحديث الأرقام");
+  }catch(_){
+    showStat(cache&&cache.ts,"تعذّر التحديث، تُعرض النسخة المحفوظة");
+    if(force)toast("تعذّر الاتصال بالجدول");
+  }
+  $("ref").classList.remove("spin");
+}
+function init(){
+  const cache=readCache();
+  let list=null;
+  if(cache&&cache.csv){try{list=fromTable(parseCSV(cache.csv));}catch(_){}}
+  setRows(list&&list.length?list:FALLBACK.map(([b,d,n,t])=>({b,d,n,t:t.split("،").filter(Boolean)})));
+  showStat(cache&&cache.ts);
+  const fresh=cache&&cache.ts&&(Date.now()-cache.ts)<CACHE_MINUTES*60000;
+  if(!fresh)refresh(false);
+}
+let tt;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1500);}
+$("q").addEventListener("input",e=>{st.q=e.target.value;render();});
+$("clr").addEventListener("click",()=>{st.q="";$("q").value="";render();$("q").focus();});
+$("bchips").addEventListener("click",e=>{const t=e.target.closest(".chip");if(!t)return;st.b=t.dataset.b;render();});
+$("cchips").addEventListener("click",e=>{const t=e.target.closest(".chip");if(!t)return;st.c=t.dataset.c;render();});
+$("ref").addEventListener("click",()=>{ if(!SHEET_CSV_URL){toast("لم يُربط الجدول بعد");return;} refresh(true); });
+$("list").addEventListener("click",async e=>{
+  const b=e.target.closest(".num");if(!b)return;
+  const n=b.dataset.n;
+  try{await navigator.clipboard.writeText(n);toast("تم نسخ الرقم "+n);}
+  catch(_){try{const a=document.createElement("textarea");a.value=n;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast("تم نسخ الرقم "+n);}catch(__){toast("الرقم: "+n);}}
+});
+/* ===== التثبيت كتطبيق ===== */
+let deferredPrompt=null;
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: window-controls-overlay)").matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let instHidden=false;try{instHidden=sessionStorage.getItem("pmc_inst_x")==="1";}catch(_){}
+function updateInstall(){
+  // يظهر الزر فقط إن لم يكن التطبيق مثبتاً/مفتوحاً كتطبيق، وكان التثبيت متاحاً على هذا الجهاز
+  const can=!isStandalone()&&(deferredPrompt||isIOS)&&!instHidden;
+  $("inst").classList.toggle("show",!!can);
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;updateInstall();});
+window.addEventListener("appinstalled",()=>{deferredPrompt=null;updateInstall();toast("تم تثبيت التطبيق");});
+try{matchMedia("(display-mode: standalone)").addEventListener("change",updateInstall);}catch(_){}
+$("instGo").addEventListener("click",async()=>{
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    try{await deferredPrompt.userChoice;}catch(_){}
+    deferredPrompt=null;updateInstall();
+  }else if(isIOS){
+    const d=$("iosDlg");
+    if(d.showModal)d.showModal();else d.setAttribute("open","");
+  }
+});
+$("iosOk").addEventListener("click",()=>$("iosDlg").close?$("iosDlg").close():$("iosDlg").removeAttribute("open"));
+$("instX").addEventListener("click",()=>{instHidden=true;try{sessionStorage.setItem("pmc_inst_x","1");}catch(_){}updateInstall();});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+updateInstall();
+init();
+</script>
+</body>
+</html>
